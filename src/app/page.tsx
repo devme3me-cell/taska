@@ -726,7 +726,7 @@ export default function Home() {
                           <span className="text-slate-100">{r.year} 年 第 {r.week} 週</span>
                         </div>
                         <div className="text-slate-300 text-sm">上傳照片：<span className="text-slate-100">{r.photosCount} 張</span></div>
-                        <div className="text-slate-300 text-sm">申請時間：<span className="text-slate-100">{new Date(r.createdAt).toLocaleString()}</span></div>
+                        <div className="text-slate-300 text-sm">申請時間：<span className="text-slate-100">{new Date(r.createdAt).toLocaleString("zh-TW", { timeZone: "Asia/Taipei" })}</span></div>
                         {r.photos && r.photos.length > 0 && (
                           <div className="mt-2 grid grid-cols-2 sm:grid-cols-3 gap-2">
                             {r.photos.map((src, idx) => (

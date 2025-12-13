@@ -529,12 +529,12 @@ export default function AdminPage() {
                                   類型：{m.type}
                                   {m.start_date && (
                                     <>
-                                      {" "}｜ 開始：{new Date(m.start_date).toLocaleString()}
+                                      {" "}｜ 開始：{new Date(m.start_date).toLocaleString("zh-TW", { timeZone: "Asia/Taipei" })}
                                     </>
                                   )}
                                   {m.end_date && (
                                     <>
-                                      {" "}｜ 結束：{new Date(m.end_date).toLocaleString()}
+                                      {" "}｜ 結束：{new Date(m.end_date).toLocaleString("zh-TW", { timeZone: "Asia/Taipei" })}
                                     </>
                                   )}
                                   {expired && <span className="text-red-400"> ｜ 已過期</span>}
@@ -597,7 +597,7 @@ export default function AdminPage() {
                       </div>
                       <div>
                         <div className="text-xs text-slate-500">申請時間</div>
-                        <div className="text-slate-100">{new Date(s.created_at).toLocaleString()}</div>
+                        <div className="text-slate-100">{new Date(s.created_at).toLocaleString("zh-TW", { timeZone: "Asia/Taipei" })}</div>
                       </div>
                       <div>
                         <div className="text-xs text-slate-500">任務名稱</div>
