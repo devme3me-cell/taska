@@ -513,9 +513,20 @@ export default function Home() {
                       }`}
                     >
                       <div className="flex items-start justify-between gap-3">
-                        <div>
+                        <div className="flex-1">
                           <div className="font-semibold text-slate-100">{m.title}</div>
                           <div className="text-slate-400 text-sm mt-1">{m.desc}</div>
+                          <div className="text-slate-500 text-xs mt-2">
+                            {m.startDate && (
+                              <div>開始：{new Date(m.startDate).toLocaleString("zh-TW", { timeZone: "Asia/Taipei" })}</div>
+                            )}
+                            {m.endDate && (
+                              <div>結束：{new Date(m.endDate).toLocaleString("zh-TW", { timeZone: "Asia/Taipei" })}</div>
+                            )}
+                            {!m.startDate && !m.endDate && (
+                              <div className="text-slate-600">無時間限制</div>
+                            )}
+                          </div>
                         </div>
                         <span className="shrink-0 rounded-md border border-white/15 bg-white/5 px-2 py-1 text-xs text-slate-300">
                           {m.type}
