@@ -36,8 +36,18 @@ const ADMIN_PASSWORD = "1234567890";
 function isDateInRange(startDate?: string | null, endDate?: string | null): boolean {
   // Use Asia/Taipei timezone for comparison
   const now = new Date(new Date().toLocaleString("en-US", { timeZone: "Asia/Taipei" }));
-  if (startDate && new Date(startDate) > now) return false;
-  if (endDate && new Date(endDate) < now) return false;
+
+  // Convert dates to Asia/Taipei timezone for accurate comparison
+  if (startDate) {
+    const start = new Date(new Date(startDate).toLocaleString("en-US", { timeZone: "Asia/Taipei" }));
+    if (start > now) return false;
+  }
+
+  if (endDate) {
+    const end = new Date(new Date(endDate).toLocaleString("en-US", { timeZone: "Asia/Taipei" }));
+    if (end < now) return false;
+  }
+
   return true;
 }
 
