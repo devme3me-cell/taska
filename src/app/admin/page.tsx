@@ -67,14 +67,15 @@ export default function AdminPage() {
   const [showPhotoModal, setShowPhotoModal] = useState(false);
   const [selectedPhoto, setSelectedPhoto] = useState<string | null>(null);
 
-  // Get current datetime in format for datetime-local input (YYYY-MM-DDTHH:mm)
+  // Get current datetime in Asia/Taipei timezone for datetime-local input (YYYY-MM-DDTHH:mm)
   const getCurrentDateTime = () => {
-    const now = new Date();
-    const year = now.getFullYear();
-    const month = String(now.getMonth() + 1).padStart(2, '0');
-    const day = String(now.getDate()).padStart(2, '0');
-    const hours = String(now.getHours()).padStart(2, '0');
-    const minutes = String(now.getMinutes()).padStart(2, '0');
+    // Get current time in Asia/Taipei timezone
+    const taipeiTime = new Date(new Date().toLocaleString("en-US", { timeZone: "Asia/Taipei" }));
+    const year = taipeiTime.getFullYear();
+    const month = String(taipeiTime.getMonth() + 1).padStart(2, '0');
+    const day = String(taipeiTime.getDate()).padStart(2, '0');
+    const hours = String(taipeiTime.getHours()).padStart(2, '0');
+    const minutes = String(taipeiTime.getMinutes()).padStart(2, '0');
     return `${year}-${month}-${day}T${hours}:${minutes}`;
   };
 
