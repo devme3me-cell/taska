@@ -67,6 +67,19 @@ export default function AdminPage() {
   const [showPhotoModal, setShowPhotoModal] = useState(false);
   const [selectedPhoto, setSelectedPhoto] = useState<string | null>(null);
 
+  // Get current datetime in format for datetime-local input (YYYY-MM-DDTHH:mm)
+  const getCurrentDateTime = () => {
+    const now = new Date();
+    const year = now.getFullYear();
+    const month = String(now.getMonth() + 1).padStart(2, '0');
+    const day = String(now.getDate()).padStart(2, '0');
+    const hours = String(now.getHours()).padStart(2, '0');
+    const minutes = String(now.getMinutes()).padStart(2, '0');
+    return `${year}-${month}-${day}T${hours}:${minutes}`;
+  };
+
+  const minDateTime = getCurrentDateTime();
+
   useEffect(() => {
     // Check if already logged in
     const authToken = localStorage.getItem("sun-task-admin-auth");
@@ -388,6 +401,7 @@ export default function AdminPage() {
                     className="w-full rounded-xl border border-white/15 bg-[#0e1424] px-3 py-2 text-slate-100 outline-none focus:border-emerald-500/60"
                     value={startDate}
                     onChange={(e) => setStartDate(e.target.value)}
+                    min={minDateTime}
                   />
                 </div>
                 <div>
@@ -397,6 +411,7 @@ export default function AdminPage() {
                     className="w-full rounded-xl border border-white/15 bg-[#0e1424] px-3 py-2 text-slate-100 outline-none focus:border-emerald-500/60"
                     value={endDate}
                     onChange={(e) => setEndDate(e.target.value)}
+                    min={startDate || minDateTime}
                   />
                 </div>
               </div>
@@ -464,6 +479,7 @@ export default function AdminPage() {
                                   className="w-full rounded-lg border border-white/15 bg-[#0e1424] px-2 py-1.5 text-sm text-slate-100 outline-none focus:border-emerald-500/60"
                                   value={editStartDate}
                                   onChange={(e) => setEditStartDate(e.target.value)}
+                                  min={minDateTime}
                                 />
                               </div>
                               <div>
@@ -473,6 +489,7 @@ export default function AdminPage() {
                                   className="w-full rounded-lg border border-white/15 bg-[#0e1424] px-2 py-1.5 text-sm text-slate-100 outline-none focus:border-emerald-500/60"
                                   value={editEndDate}
                                   onChange={(e) => setEditEndDate(e.target.value)}
+                                  min={editStartDate || minDateTime}
                                 />
                               </div>
                             </div>
