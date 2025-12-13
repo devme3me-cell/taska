@@ -482,8 +482,8 @@ export default function Home() {
                 {[
                   { label: "聊天任務", desc: "聊天室互動任務", color: "text-blue-400" },
                   { label: "跟牌任務", desc: "跟隨下注任務", color: "text-violet-400" },
-                  { label: "馬逼任務", desc: "特殊挑戰任務", color: "text-emerald-400" },
-                  { label: "其他任務", desc: "其他類型任務", color: "text-amber-400" },
+                  { label: "馬逼任務", desc: "特殊挑戰任務", color: "text-red-400" },
+                  { label: "其他任務", desc: "其他類型任務", color: "text-yellow-400" },
                 ].map((q) => (
                   <div key={q.label} className="rounded-xl bg-white/3 p-3 border border-white/10">
                     <div className={`font-semibold ${q.color}`}>{q.label}</div>
