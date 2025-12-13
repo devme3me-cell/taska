@@ -502,6 +502,23 @@ export default function Home() {
               <div className="grid sm:grid-cols-2 gap-3">
                 {missions.map((m) => {
                   const active = selectedMission?.id === m.id;
+
+                  // Get color based on task type
+                  const getTypeColor = (type: TaskType) => {
+                    switch (type) {
+                      case "聊天任務":
+                        return "border-blue-500/30 bg-blue-500/10 text-blue-300";
+                      case "跟牌任務":
+                        return "border-violet-500/30 bg-violet-500/10 text-violet-300";
+                      case "馬逼任務":
+                        return "border-red-500/30 bg-red-500/10 text-red-300";
+                      case "其他任務":
+                        return "border-yellow-500/30 bg-yellow-500/10 text-yellow-300";
+                      default:
+                        return "border-white/15 bg-white/5 text-slate-300";
+                    }
+                  };
+
                   return (
                     <button
                       key={m.id}
@@ -528,7 +545,7 @@ export default function Home() {
                             )}
                           </div>
                         </div>
-                        <span className="shrink-0 rounded-md border border-white/15 bg-white/5 px-2 py-1 text-xs text-slate-300">
+                        <span className={`shrink-0 rounded-md border px-2 py-1 text-xs ${getTypeColor(m.type)}`}>
                           {m.type}
                         </span>
                       </div>
