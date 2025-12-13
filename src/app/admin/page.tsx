@@ -34,11 +34,10 @@ const ADMIN_USERNAME = "chitu";
 const ADMIN_PASSWORD = "1234567890";
 
 function isDateInRange(startDate?: string | null, endDate?: string | null): boolean {
-  // Get current time in Asia/Taipei timezone
   const now = new Date();
 
-  // Compare using timestamps - no timezone conversion needed
-  // Database stores UTC, JavaScript Date automatically handles it
+  // Check if task is within valid date range
+  // Task is NOT in range only if it hasn't started OR has ended
   if (startDate) {
     const start = new Date(startDate);
     if (start > now) return false; // Task hasn't started yet
@@ -49,7 +48,16 @@ function isDateInRange(startDate?: string | null, endDate?: string | null): bool
     if (end < now) return false; // Task has ended
   }
 
-  return true; // Task is active
+  return true; // Task is active (started and not ended)
+}
+
+function isExpired(endDate?: string | null): boolean {
+  // Check if task has expired (only check end date)
+  if (!endDate) return false; // No end date = never expires
+
+  const now = new Date();
+  const end = new Date(endDate);
+  return end < now; // Task has ended
 }
 
 export default function AdminPage() {
@@ -482,7 +490,7 @@ export default function AdminPage() {
                 <ul className="space-y-3">
                   {missions.map((m) => {
                     const editing = editingId === m.id;
-                    const expired = !isDateInRange(m.start_date, m.end_date);
+                    const expired = isExpired(m.end_date);
                     return (
                       <li key={m.id} className="rounded-xl border border-white/10 bg-white/3 p-4">
                         {editing ? (
