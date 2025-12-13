@@ -34,21 +34,22 @@ const ADMIN_USERNAME = "chitu";
 const ADMIN_PASSWORD = "1234567890";
 
 function isDateInRange(startDate?: string | null, endDate?: string | null): boolean {
-  // Use Asia/Taipei timezone for comparison
-  const now = new Date(new Date().toLocaleString("en-US", { timeZone: "Asia/Taipei" }));
+  // Get current time in Asia/Taipei timezone
+  const now = new Date();
 
-  // Convert dates to Asia/Taipei timezone for accurate comparison
+  // Compare using timestamps - no timezone conversion needed
+  // Database stores UTC, JavaScript Date automatically handles it
   if (startDate) {
-    const start = new Date(new Date(startDate).toLocaleString("en-US", { timeZone: "Asia/Taipei" }));
-    if (start > now) return false;
+    const start = new Date(startDate);
+    if (start > now) return false; // Task hasn't started yet
   }
 
   if (endDate) {
-    const end = new Date(new Date(endDate).toLocaleString("en-US", { timeZone: "Asia/Taipei" }));
-    if (end < now) return false;
+    const end = new Date(endDate);
+    if (end < now) return false; // Task has ended
   }
 
-  return true;
+  return true; // Task is active
 }
 
 export default function AdminPage() {
@@ -153,6 +154,10 @@ export default function AdminPage() {
     if (!title.trim() || !desc.trim() || loading) return;
     setLoading(true);
     try {
+      // Convert local datetime to ISO string for database
+      const start_date_iso = startDate ? new Date(startDate).toISOString() : null;
+      const end_date_iso = endDate ? new Date(endDate).toISOString() : null;
+
       const res = await fetch("/api/missions", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -161,8 +166,8 @@ export default function AdminPage() {
           type,
           desc: desc.trim(),
           active: true,
-          start_date: startDate || null,
-          end_date: endDate || null,
+          start_date: start_date_iso,
+          end_date: end_date_iso,
         }),
       });
 
@@ -225,8 +230,27 @@ export default function AdminPage() {
     setEditTitle(m.title);
     setEditType(m.type);
     setEditDesc(m.desc);
-    setEditStartDate(m.start_date || "");
-    setEditEndDate(m.end_date || "");
+
+    // Convert ISO datetime to local datetime format for datetime-local input
+    if (m.start_date) {
+      const date = new Date(m.start_date);
+      const localDateTime = new Date(date.getTime() - date.getTimezoneOffset() * 60000)
+        .toISOString()
+        .slice(0, 16);
+      setEditStartDate(localDateTime);
+    } else {
+      setEditStartDate("");
+    }
+
+    if (m.end_date) {
+      const date = new Date(m.end_date);
+      const localDateTime = new Date(date.getTime() - date.getTimezoneOffset() * 60000)
+        .toISOString()
+        .slice(0, 16);
+      setEditEndDate(localDateTime);
+    } else {
+      setEditEndDate("");
+    }
   }
 
   function cancelEdit() {
@@ -245,6 +269,10 @@ export default function AdminPage() {
       const mission = missions.find((m) => m.id === id);
       if (!mission) return;
 
+      // Convert local datetime to ISO string for database
+      const start_date_iso = editStartDate ? new Date(editStartDate).toISOString() : null;
+      const end_date_iso = editEndDate ? new Date(editEndDate).toISOString() : null;
+
       const res = await fetch(`/api/missions/${id}`, {
         method: "PUT",
         headers: { "Content-Type": "application/json" },
@@ -253,8 +281,8 @@ export default function AdminPage() {
           type: editType,
           desc: editDesc.trim(),
           active: mission.active,
-          start_date: editStartDate || null,
-          end_date: editEndDate || null,
+          start_date: start_date_iso,
+          end_date: end_date_iso,
         }),
       });
 
